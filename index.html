@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrain — 의료장비 교육 매뉴얼</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #152336;
+    --navy-light: #1E3350;
+    --blue: #1E6FBF;
+    --blue-light: #3B8FE8;
+    --blue-pale: #E3EEFB;
+    --white: #F8FAFF;
+    --gray-100: #E8EEF4;
+    --gray-200: #C8D6E5;
+    --gray-400: #7A94B0;
+    --gray-600: #4A6580;
+    --amber: #F59E0B;
+    --amber-pale: #FEF3C7;
+    --green: #10B981;
+    --green-pale: #D1FAE5;
+    --red: #EF4444;
+    --red-pale: #FEE2E2;
+    --font: 'Noto Sans KR', sans-serif;
+  }
+
+  body { font-family: var(--font); background: var(--gray-100); color: var(--navy); display: flex; height: 100vh; overflow: hidden; font-size: 14px; }
+
+  /* SIDEBAR */
+  .sidebar { width: 260px; min-width: 260px; background: var(--navy); display: flex; flex-direction: column; overflow: hidden; }
+  .sidebar-header { padding: 24px 20px 20px; border-bottom: 1px solid var(--navy-light); }
+  .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-text { font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+  .logo-sub { font-size: 11px; color: var(--gray-400); margin-left: 46px; letter-spacing: 0.5px; }
+
+  .nav-section { padding: 16px 12px 8px; }
+  .nav-label { font-size: 10px; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; padding: 0 8px; margin-bottom: 6px; font-weight: 600; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; cursor: pointer; color: var(--gray-400); font-size: 13px; font-weight: 400; transition: all 0.15s; margin-bottom: 2px; user-select: none; }
+  .nav-item:hover { background: var(--navy-light); color: var(--white); }
+  .nav-item.active { background: var(--blue); color: white; font-weight: 500; }
+  .nav-item .nav-icon { font-size: 15px; width: 20px; text-align: center; }
+  .sidebar-footer { margin-top: auto; padding: 16px 12px; border-top: 1px solid var(--navy-light); }
+
+  /* NAV equipment list */
+  .equip-nav-list { overflow-y: auto; max-height: 200px; padding: 0 12px; }
+  .equip-nav-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; cursor: pointer; color: var(--gray-400); font-size: 12px; transition: all 0.15s; margin-bottom: 1px; }
+  .equip-nav-item:hover { background: var(--navy-light); color: var(--white); }
+  .equip-nav-item.active { color: var(--blue-light); font-weight: 500; }
+  .equip-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gray-400); flex-shrink: 0; }
+  .equip-nav-dot.done { background: var(--green); }
+  .equip-nav-dot.inprogress { background: var(--amber); }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 14px 28px; display: flex; align-items: center; gap: 16px; }
+  .topbar-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .topbar-breadcrumb { font-size: 12px; color: var(--gray-400); }
+  .content-area { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── AI GENERATOR ── */
+  .gen-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    border-radius: 16px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gen-hero::before {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(30,111,191,0.15);
+  }
+  .gen-hero-label { font-size: 11px; color: var(--blue-light); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .gen-hero-title { font-size: 22px; font-weight: 700; color: white; margin-bottom: 6px; }
+  .gen-hero-desc { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 24px; line-height: 1.6; }
+
+  .gen-input-row { display: flex; gap: 10px; align-items: stretch; }
+  .gen-input {
+    flex: 1;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-family: var(--font);
+    font-size: 14px;
+    color: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .gen-input::placeholder { color: rgba(255,255,255,0.35); }
+  .gen-input:focus { border-color: var(--blue-light); background: rgba(255,255,255,0.15); }
+  .gen-btn {
+    padding: 12px 24px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gen-btn:hover { background: var(--blue-light); }
+  .gen-btn:disabled { background: var(--navy-light); cursor: not-allowed; opacity: 0.6; }
+
+  .gen-examples { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .gen-chip {
+    font-size: 11px;
+    padding: 4px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .gen-chip:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* LOADING */
+  .loading-state {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--gray-200);
+    padding: 48px;
+    text-align: center;
+  }
+  .spinner {
+    width: 48px; height: 48px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .loading-desc { font-size: 12px; color: var(--gray-400); }
+  .loading-steps { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .loading-step { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--gray-400); padding: 8px 12px; background: var(--gray-100); border-radius: 8px; }
+  .loading-step.active { color: var(--blue); background: var(--blue-pale); }
+  .loading-step.done { color: var(--green); background: var(--green-pale); }
+  .step-icon { font-size: 14px; }
+
+  /* MANUAL OUTPUT */
+  .manual-panel { background: var(--white); border-radius: 14px; border: 1px solid var(--gray-200); overflow: hidden; }
+  .manual-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 28px 32px; }
+  .manual-header-top { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
+  .manual-equip-icon { width: 64px; height: 64px; border-radius: 14px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0; }
+  .manual-title { font-size: 20px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .manual-subtitle { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .manual-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .manual-tag { font-size: 11px; padding: 3px 10px; border-radius: 6px; background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); font-weight: 500; }
+  .manual-actions { display: flex; gap: 10px; }
+  .manual-action-btn { padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; font-family: var(--font); display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+  .btn-white { background: white; color: var(--navy); }
+  .btn-white:hover { background: var(--gray-100); }
+  .btn-outline { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  .manual-nav { display: flex; border-bottom: 1px solid var(--gray-200); background: var(--white); padding: 0 24px; overflow-x: auto; }
+  .manual-tab { padding: 14px 18px; font-size: 13px; font-weight: 500; color: var(--gray-400); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; white-space: nowrap; }
+  .manual-tab:hover { color: var(--navy); }
+  .manual-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+  .manual-content { padding: 28px 32px; }
+
+  /* Section blocks inside manual */
+  .manual-section { margin-bottom: 28px; }
+  .section-heading { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--gray-100); display: flex; align-items: center; gap: 8px; }
+
+  /* Step list */
+  .step-list { list-style: none; }
+  .step-item { display: flex; gap: 14px; margin-bottom: 6px; position: relative; }
+  .step-item:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: 38px; width: 2px; height: calc(100% - 4px); background: var(--gray-200); }
+  .step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+  .step-num:hover { background: var(--blue); color: white; }
+  .step-num.done { background: var(--green); color: white; border-color: var(--green); }
+  .step-body { flex: 1; background: var(--gray-100); border-radius: 10px; padding: 12px 16px; margin-bottom: 6px; }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .step-desc { font-size: 12px; color: var(--gray-600); line-height: 1.7; }
+
+  /* Alert boxes */
+  .alert { border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+  .alert.critical { background: var(--red-pale); border: 1px solid #FCA5A5; }
+  .alert.caution { background: var(--amber-pale); border: 1px solid #FDE68A; }
+  .alert.info { background: var(--blue-pale); border: 1px solid #BFDBFE; }
+  .alert.note { background: var(--green-pale); border: 1px solid #A7F3D0; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .alert-desc { font-size: 12px; line-height: 1.6; }
+  .alert.critical .alert-title { color: #991B1B; }
+  .alert.critical .alert-desc { color: #7F1D1D; }
+  .alert.caution .alert-title { color: #92400E; }
+  .alert.caution .alert-desc { color: #78350F; }
+  .alert.info .alert-title { color: #1E40AF; }
+  .alert.info .alert-desc { color: #1E3A8A; }
+  .alert.note .alert-title { color: #065F46; }
+  .alert.note .alert-desc { color: #064E3B; }
+
+  /* Spec table */
+  .spec-table { width: 100%; border-collapse: collapse; }
+  .spec-table tr { border-bottom: 1px solid var(--gray-100); }
+  .spec-table td { padding: 10px 12px; font-size: 13px; }
+  .spec-table td:first-child { color: var(--gray-400); font-weight: 500; width: 40%; }
+  .spec-table td:last-child { color: var(--navy); font-weight: 600; }
+
+  /* Trouble cards */
+  .trouble-card { background: var(--gray-100); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; border-left: 3px solid var(--amber); }
+  .trouble-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .trouble-cause { font-size: 11px; color: var(--gray-400); font-weight: 600; margin-bottom: 3px; }
+  .trouble-desc { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+
+  /* Empty/dashboard state */
+  .saved-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .saved-card { background: var(--white); border-radius: 12px; border: 1px solid var(--gray-200); padding: 18px; cursor: pointer; transition: all 0.2s; }
+  .saved-card:hover { border-color: var(--blue); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(30,111,191,0.1); }
+  .saved-card-icon { font-size: 28px; margin-bottom: 10px; }
+  .saved-card-name { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .saved-card-model { font-size: 11px; color: var(--gray-400); margin-bottom: 10px; }
+  .saved-card-bar { height: 4px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .saved-card-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-light)); border-radius: 4px; }
+
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .tag-blue { background: var(--blue-pale); color: var(--blue); }
+  .tag-green { background: var(--green-pale); color: #065F46; }
+  .tag-amber { background: var(--amber-pale); color: #92400E; }
+  .tag-gray { background: var(--gray-100); color: var(--gray-600); }
+
+  .section-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-title .count { background: var(--blue-pale); color: var(--blue); font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+  .card { background: var(--white); border-radius: 12px; border: 1px solid var(--gray-200); padding: 20px 22px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+
+  /* Streaming text */
+  .streaming-text { white-space: pre-wrap; font-size: 13px; color: var(--gray-600); line-height: 1.7; }
+  .cursor-blink::after { content: '▋'; animation: blink 0.8s infinite; color: var(--blue); }
+  @keyframes blink { 0%,100%{ opacity:1 } 50%{ opacity:0 } }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; padding: 12px 18px; border-radius: 10px; font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; transform: translateY(80px); opacity: 0; transition: all 0.3s ease; z-index: 999; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Checklist */
+  .checklist-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: background 0.1s; border: 1px solid transparent; }
+  .checklist-item:hover { background: var(--gray-100); }
+  .checklist-item.checked { background: var(--green-pale); border-color: #A7F3D0; }
+  .check-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; transition: all 0.15s; }
+  .checklist-item.checked .check-box { background: var(--green); border-color: var(--green); color: white; }
+  .check-text { font-size: 13px; color: var(--navy); }
+  .checklist-item.checked .check-text { color: #065F46; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 8px; border: none; font-family: var(--font); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: var(--blue-light); }
+  .btn-ghost { background: var(--gray-100); color: var(--navy); border: 1px solid var(--gray-200); }
+  .btn-ghost:hover { background: var(--gray-200); }
+
+  /* progress */
+  .progress-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .progress-bar { flex:1; height: 6px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-light)); border-radius: 4px; transition: width 0.5s; }
+  .progress-fill.green { background: linear-gradient(90deg, var(--green), #34D399); }
+
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:.4} 50%{transform:scale(1.3);opacity:0} }
+  .status-dot { width:8px;height:8px;border-radius:50%; display:inline-block; }
+  .status-dot.active { background:var(--green); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">MedTrain</div>
+    </div>
+    <div class="logo-sub">의료장비 교육 시스템</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">메인 메뉴</div>
+    <div class="nav-item active" id="nav-generator" onclick="showView('generator')">
+      <span class="nav-icon">✨</span> 매뉴얼 생성
+    </div>
+    <div class="nav-item" id="nav-saved" onclick="showView('saved')">
+      <span class="nav-icon">📚</span> 내 장비 매뉴얼
+    </div>
+  </div>
+
+  <div class="nav-section" id="saved-nav-section" style="display:none;">
+    <div class="nav-label">생성된 매뉴얼</div>
+    <div class="equip-nav-list" id="equip-nav-list"></div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="nav-item" style="color:var(--gray-400);">
+      <span class="nav-icon">❓</span> 도움말
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">AI 매뉴얼 생성기</div>
+      <div class="topbar-breadcrumb" id="topbar-crumb">MedTrain › 매뉴얼 생성</div>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- ── GENERATOR VIEW ── -->
+    <div id="view-generator" class="view active">
+      <div class="gen-hero">
+        <div class="gen-hero-label">🤖 AI 기반 매뉴얼 자동 생성</div>
+        <div class="gen-hero-title">장비 모델명을 입력하면<br>교육 매뉴얼이 자동으로 생성됩니다</div>
+        <div class="gen-hero-desc">조작 절차, 장비 사양, 트러블슈팅, 안전 주의사항까지<br>신입 직원 교육에 필요한 내용을 즉시 생성합니다.</div>
+        <div class="gen-input-row">
+          <input class="gen-input" id="model-input" type="text" placeholder="예: Philips IntelliVue MX450, GE CARESCAPE B650, Mindray SV-300..." />
+          <button class="gen-btn" id="gen-btn" onclick="generateManual()">
+            <span>✨</span> 매뉴얼 생성
+          </button>
+        </div>
+        <div class="gen-examples">
+          <span class="gen-chip" onclick="fillExample('Philips IntelliVue MX450')">Philips IntelliVue MX450</span>
+          <span class="gen-chip" onclick="fillExample('GE CARESCAPE B650')">GE CARESCAPE B650</span>
+          <span class="gen-chip" onclick="fillExample('Mindray SV-300 인공호흡기')">Mindray SV-300</span>
+          <span class="gen-chip" onclick="fillExample('Zoll R Series 제세동기')">Zoll R Series</span>
+          <span class="gen-chip" onclick="fillExample('Baxter Sigma Spectrum 주입펌프')">Baxter Sigma Spectrum</span>
+          <span class="gen-chip" onclick="fillExample('Roche cobas b 221 혈가스분석기')">Roche cobas b 221</span>
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loading-state" class="loading-state" style="display:none;">
+        <div class="spinner"></div>
+        <div class="loading-title" id="loading-title">매뉴얼 생성 중...</div>
+        <div class="loading-desc" id="loading-desc">AI가 장비 정보를 분석하고 있습니다</div>
+        <div class="loading-steps">
+          <div class="loading-step active" id="lstep-1"><span class="step-icon">🔍</span> 장비 모델 분석 중</div>
+          <div class="loading-step" id="lstep-2"><span class="step-icon">📋</span> 조작 절차 생성 중</div>
+          <div class="loading-step" id="lstep-3"><span class="step-icon">⚠️</span> 주의사항 및 안전 정보 작성 중</div>
+          <div class="loading-step" id="lstep-4"><span class="step-icon">✅</span> 매뉴얼 완성 중</div>
+        </div>
+      </div>
+
+      <!-- Manual output -->
+      <div id="manual-output" style="display:none;"></div>
+    </div>
+
+    <!-- ── SAVED MANUALS ── -->
+    <div id="view-saved" class="view">
+      <div class="section-title mb-16">📚 생성된 장비 매뉴얼 <span class="count" id="saved-count">0개</span></div>
+      <div id="saved-grid" class="saved-list"></div>
+      <div id="saved-empty" style="text-align:center; padding:60px 20px; color:var(--gray-400);">
+        <div style="font-size:48px; margin-bottom:16px; opacity:0.4;">📭</div>
+        <div style="font-size:14px; font-weight:600; margin-bottom:6px;">아직 생성된 매뉴얼이 없습니다</div>
+        <div style="font-size:12px;">매뉴얼 생성 탭에서 장비 모델명을 입력해보세요</div>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="showView('generator')">✨ 첫 매뉴얼 생성하기</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS = { default:'🔬', monitor:'🖥️', ventilator:'💨', defibrillator:'⚡', pump:'💊', ecg:'❤️', blood:'💉', oxygen:'🫁', xray:'🩻', ultrasound:'🔊', anesthesia:'😴' };
+
+function getIcon(modelName) {
+  const n = modelName.toLowerCase();
+  if (/ventilator|respirator|sv-|servo|vela|puritan|evita|인공호흡/.test(n)) return ICONS.ventilator;
+  if (/defibrillator|aed|zoll|lifepak|제세동/.test(n)) return ICONS.defibrillator;
+  if (/pump|infusion|알라리스|sigma|baxter|주입/.test(n)) return ICONS.pump;
+  if (/ecg|pagewriter|심전도|ekg/.test(n)) return ICONS.ecg;
+  if (/glucose|혈당|accu/.test(n)) return ICONS.blood;
+  if (/spo2|oximeter|산소포화/.test(n)) return ICONS.oxygen;
+  if (/intellivue|carescape|monitor|b450|b650|mx/.test(n)) return ICONS.monitor;
+  if (/xray|x-ray|방사선/.test(n)) return ICONS.xray;
+  if (/ultrasound|sonos|초음파/.test(n)) return ICONS.ultrasound;
+  if (/anesthesia|마취/.test(n)) return ICONS.anesthesia;
+  return ICONS.default;
+}
+
+let savedManuals = [];
+
+function fillExample(text) {
+  document.getElementById('model-input').value = text;
+  document.getElementById('model-input').focus();
+}
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  const titles = {
+    generator: ['AI 매뉴얼 생성기', 'MedTrain › 매뉴얼 생성'],
+    saved: ['내 장비 매뉴얼', 'MedTrain › 저장된 매뉴얼']
+  };
+  if (titles[name]) {
+    document.getElementById('topbar-title').textContent = titles[name][0];
+    document.getElementById('topbar-crumb').textContent = titles[name][1];
+  }
+  if (name === 'saved') renderSavedGrid();
+}
+
+async function generateManual() {
+  const modelName = document.getElementById('model-input').value.trim();
+  if (!modelName) { showToast('⚠️ 장비 모델명을 입력해주세요'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  btn.disabled = true;
+  document.getElementById('loading-state').style.display = 'block';
+  document.getElementById('manual-output').style.display = 'none';
+
+  // Animate loading steps
+  const steps = ['lstep-1','lstep-2','lstep-3','lstep-4'];
+  const msgs = [
+    ['장비 모델 분석 중...', 'AI가 장비 유형과 제조사를 파악합니다'],
+    ['조작 절차 생성 중...', '단계별 운영 절차를 작성합니다'],
+    ['주의사항 작성 중...', '안전 경고 및 금기사항을 정리합니다'],
+    ['매뉴얼 완성 중...', '최종 검토 후 매뉴얼을 완성합니다']
+  ];
+  let stepIdx = 0;
+  const stepTimer = setInterval(() => {
+    if (stepIdx > 0) { document.getElementById(steps[stepIdx-1]).className = 'loading-step done'; }
+    if (stepIdx < steps.length) {
+      document.getElementById(steps[stepIdx]).className = 'loading-step active';
+      document.getElementById('loading-title').textContent = msgs[stepIdx][0];
+      document.getElementById('loading-desc').textContent = msgs[stepIdx][1];
+      stepIdx++;
+    }
+  }, 1800);
+
+  const prompt = `당신은 의료장비 전문가입니다. 신입 의료진을 위한 "${modelName}" 장비 교육 매뉴얼을 작성해주세요.
+
+아래 JSON 형식으로만 응답하세요 (다른 텍스트 없이):
+
+{
+  "name": "장비 공식 명칭",
+  "model": "모델명",
+  "category": "장비 분류 (예: 환자 모니터, 인공호흡기, 제세동기 등)",
+  "department": "주요 사용 부서 (예: 중환자실, 응급실, 내과병동)",
+  "overview": "장비에 대한 2-3문장 개요 설명",
+  "specs": [
+    {"label": "측정 파라미터", "value": "..."},
+    {"label": "화면 크기", "value": "..."},
+    {"label": "배터리", "value": "..."},
+    {"label": "중량", "value": "..."},
+    {"label": "소독 방법", "value": "..."},
+    {"label": "보관 온도", "value": "..."}
+  ],
+  "procedures": [
+    {
+      "title": "단계 제목",
+      "desc": "상세 절차 설명 (2-4문장, 구체적이고 실용적으로)",
+      "note": "팁 또는 참고사항 (있는 경우, 없으면 null)",
+      "warning": "주의사항 (있는 경우, 없으면 null)"
+    }
+  ],
+  "troubles": [
+    {
+      "title": "문제 증상",
+      "cause": "원인",
+      "solution": "해결 방법"
+    }
+  ],
+  "warnings": [
+    {
+      "level": "critical 또는 caution 또는 info",
+      "title": "경고 제목",
+      "desc": "경고 상세 내용"
+    }
+  ],
+  "checklist": [
+    "일일 점검 항목 1",
+    "일일 점검 항목 2",
+    "일일 점검 항목 3",
+    "일일 점검 항목 4",
+    "일일 점검 항목 5"
+  ]
+}
+
+procedures는 4-6단계, troubles는 3-4개, warnings는 3-5개, checklist는 5-7개로 작성하세요.
+반드시 유효한 JSON만 응답하세요.`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    clearInterval(stepTimer);
+    steps.forEach(s => document.getElementById(s).className = 'loading-step done');
+
+    const data = await response.json();
+    const rawText = data.content.map(i => i.text || '').join('');
+    
+    let manual;
+    try {
+      const cleaned = rawText.replace(/```json|```/g, '').trim();
+      manual = JSON.parse(cleaned);
+    } catch(e) {
+      throw new Error('JSON 파싱 실패: ' + rawText.substring(0, 100));
+    }
+
+    manual.inputModel = modelName;
+    manual.icon = getIcon(modelName);
+    manual.createdAt = new Date().toLocaleDateString('ko-KR');
+    manual.id = Date.now();
+    manual.progress = 0;
+
+    savedManuals.unshift(manual);
+    updateSidebarNav();
+
+    setTimeout(() => {
+      document.getElementById('loading-state').style.display = 'none';
+      renderManual(manual);
+      btn.disabled = false;
+    }, 600);
+
+    showToast('✅ ' + (manual.name || modelName) + ' 매뉴얼 생성 완료!');
+
+  } catch(err) {
+    clearInterval(stepTimer);
+    document.getElementById('loading-state').style.display = 'none';
+    btn.disabled = false;
+    showToast('❌ 생성 실패: ' + err.message);
+    console.error(err);
+  }
+}
+
+function toEmbedUrl(url) {
+  // https://www.youtube.com/watch?v=ID&t=106s  →  https://www.youtube.com/embed/ID?start=106
+  try {
+    const u = new URL(url);
+    const id = u.searchParams.get('v');
+    const t  = u.searchParams.get('t');
+    if (!id) return url;
+    const start = t ? '?start=' + parseInt(t) : '';
+    return `https://www.youtube.com/embed/${id}${start}`;
+  } catch(e) { return url; }
+}
+
+function renderManual(manual) {
+  const out = document.getElementById('manual-output');
+  out.style.display = 'block';
+
+  const warnIcons = { critical:'🚫', caution:'⚠️', info:'ℹ️', note:'💡' };
+
+  const specsHTML = (manual.specs || []).map(s =>
+    `<tr><td>${s.label}</td><td>${s.value}</td></tr>`
+  ).join('');
+
+  const proceduresHTML = (manual.procedures || []).map((p, i) => `
+    <li class="step-item">
+      <div class="step-num" onclick="toggleStep(this)">${i+1}</div>
+      <div class="step-body">
+        <div class="step-title">${i+1}단계 — ${p.title}</div>
+        <div class="step-desc">${p.desc}</div>
+        ${p.note ? `<div class="alert note" style="margin-top:8px;padding:8px 12px;"><span class="alert-icon">💡</span><div><div class="alert-desc">${p.note}</div></div></div>` : ''}
+        ${p.warning ? `<div class="alert caution" style="margin-top:8px;padding:8px 12px;"><span class="alert-icon">⚠️</span><div><div class="alert-desc">${p.warning}</div></div></div>` : ''}
+      </div>
+    </li>
+  `).join('');
+
+  const troublesHTML = (manual.troubles || []).map(t => `
+    <div class="trouble-card">
+      <div class="trouble-title">🔧 ${t.title}</div>
+      <div class="trouble-cause">원인</div>
+      <div class="trouble-desc" style="margin-bottom:8px;">${t.cause}</div>
+      <div class="trouble-cause">해결 방법</div>
+      <div class="trouble-desc">${t.solution}</div>
+    </div>
+  `).join('');
+
+  const warningsHTML = (manual.warnings || []).map(w => `
+    <div class="alert ${w.level || 'info'}">
+      <div class="alert-icon">${warnIcons[w.level] || '⚠️'}</div>
+      <div>
+        <div class="alert-title">${w.title}</div>
+        <div class="alert-desc">${w.desc}</div>
+      </div>
+    </div>
+  `).join('');
+
+  out.innerHTML = `
+    <div class="manual-panel">
+      <div class="manual-header">
+        <div class="manual-header-top">
+          <div class="manual-equip-icon">${manual.icon}</div>
+          <div style="flex:1;">
+            <div class="manual-title">${manual.name || manual.inputModel}</div>
+            <div class="manual-subtitle">${manual.model || ''} · ${manual.category || ''}</div>
+            <div class="manual-tags">
+              <span class="manual-tag">📍 ${manual.department || '전 병동'}</span>
+              <span class="manual-tag">📅 ${manual.createdAt}</span>
+              <span class="manual-tag">✨ AI 생성</span>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px;">조작 절차</div>
+            <div style="font-size:24px;font-weight:800;color:white;">${(manual.procedures||[]).length}단계</div>
+          </div>
+        </div>
+        <div class="manual-actions">
+          <button class="manual-action-btn btn-white" onclick="saveAndGo(${manual.id})">📚 저장 목록 보기</button>
+          <button class="manual-action-btn btn-outline" onclick="printManual()">🖨️ 인쇄</button>
+          <button class="manual-action-btn btn-outline" onclick="generateManual()">🔄 다시 생성</button>
+        </div>
+      </div>
+
+      <div style="background:var(--blue-pale); padding:12px 32px; border-bottom:1px solid var(--gray-200);">
+        <div style="font-size:12px; color:var(--blue); line-height:1.6;">${manual.overview || ''}</div>
+      </div>
+
+      <div class="manual-nav">
+        <div class="manual-tab active" onclick="switchManualTab(this,'mtab-procedure')">📋 조작 절차</div>
+        <div class="manual-tab" onclick="switchManualTab(this,'mtab-spec')">📐 장비 사양</div>
+        <div class="manual-tab" onclick="switchManualTab(this,'mtab-trouble')">🔧 트러블슈팅</div>
+        <div class="manual-tab" onclick="switchManualTab(this,'mtab-warning')">⚠️ 주의사항</div>
+        <div class="manual-tab" onclick="switchManualTab(this,'mtab-checklist')">✅ 점검 항목</div>
+        ${manual.videoUrl ? `<div class="manual-tab" onclick="switchManualTab(this,'mtab-video')">▶️ 교육 영상</div>` : ''}
+      </div>
+
+      <div class="manual-content">
+        <div id="mtab-procedure">
+          <div class="section-heading">📋 단계별 조작 절차 <span class="tag tag-blue">${(manual.procedures||[]).length}단계</span></div>
+          <ul class="step-list">${proceduresHTML}</ul>
+        </div>
+
+        <div id="mtab-spec" style="display:none;">
+          <div class="section-heading">📐 장비 사양</div>
+          <table class="spec-table">${specsHTML}</table>
+        </div>
+
+        <div id="mtab-trouble" style="display:none;">
+          <div class="section-heading">🔧 트러블슈팅 가이드</div>
+          ${troublesHTML}
+        </div>
+
+        <div id="mtab-warning" style="display:none;">
+          <div class="section-heading">⚠️ 안전 주의사항 및 금기</div>
+          ${warningsHTML}
+        </div>
+
+        <div id="mtab-checklist" style="display:none;">
+          <div class="section-heading">✅ 일일 점검 항목</div>
+          ${(manual.checklist||[]).map(item => `
+            <div class="checklist-item" onclick="toggleCheck(this)">
+              <div class="check-box">✓</div>
+              <div class="check-text">${item}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${(manual.videoUrl || manual.externalVideoUrl || (manual.videos && manual.videos.length)) ? `
+        <div id="mtab-video" style="display:none;">
+          <div class="section-heading">▶️ 교육 영상</div>
+          ${(()=>{
+            // External (non-YouTube) link — show rich link card only
+            if (manual.externalVideoUrl) {
+              const vids = Array.isArray(manual.externalVideoUrl) ? manual.externalVideoUrl : [{ title: '공식 교육 영상 페이지', url: manual.externalVideoUrl }];
+              return vids.map(v => `
+                <div style="background:linear-gradient(135deg,var(--navy),#1a3a5c);border-radius:14px;padding:32px;text-align:center;margin-bottom:16px;">
+                  <div style="font-size:48px;margin-bottom:12px;">🎬</div>
+                  <div style="font-size:15px;font-weight:700;color:white;margin-bottom:6px;">${v.title}</div>
+                  <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:20px;">외부 사이트 영상은 새 탭에서 재생됩니다</div>
+                  <a href="${v.url}" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:white;padding:12px 24px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;">▶ 영상 보러 가기</a>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--gray-100);border-radius:10px;">
+                  <span style="font-size:18px;">🔗</span>
+                  <div style="flex:1;">
+                    <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:2px;">${v.title}</div>
+                    <a href="${v.url}" target="_blank" style="font-size:11px;color:var(--blue);word-break:break-all;">${v.url}</a>
+                  </div>
+                </div>`).join('');
+            }
+            const list = manual.videos && manual.videos.length
+              ? manual.videos
+              : [{ title: '교육 영상', url: manual.videoUrl }];
+            const pills = list.length > 1
+              ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" id="vid-pills">
+                  ${list.map((v,i)=>`<div onclick="selectVid(${i})" id="vpill-${i}" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:${i===0?'var(--blue)':'var(--gray-100)'};color:${i===0?'white':'var(--gray-600)'};">${v.title}</div>`).join('')}
+                </div>` : '';
+            const frames = list.map((v,i)=>`
+              <div id="vframe-${i}" style="display:${i===0?'block':'none'};">
+                <div style="background:var(--navy);border-radius:12px;overflow:hidden;margin-bottom:12px;">
+                  <div style="position:relative;padding-bottom:56.25%;height:0;">
+                    <iframe src="${toEmbedUrl(v.url)}"
+                      style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+                      allowfullscreen allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture">
+                    </iframe>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--gray-100);border-radius:10px;">
+                  <span style="font-size:18px;">🔗</span>
+                  <div style="flex:1;">
+                    <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:2px;">${v.title}</div>
+                    <a href="${v.url}" target="_blank" style="font-size:11px;color:var(--blue);word-break:break-all;">${v.url}</a>
+                  </div>
+                </div>
+              </div>`).join('');
+            return pills + frames;
+          })()}
+        </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function selectVid(idx) {
+  document.querySelectorAll('[id^="vframe-"]').forEach((f,i) => f.style.display = i===idx?'block':'none');
+  document.querySelectorAll('[id^="vpill-"]').forEach((p,i) => {
+    p.style.background = i===idx ? 'var(--blue)' : 'var(--gray-100)';
+    p.style.color = i===idx ? 'white' : 'var(--gray-600)';
+  });
+}
+
+function switchManualTab(el, tabId) {
+  el.closest('.manual-panel').querySelectorAll('.manual-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  el.closest('.manual-panel').querySelectorAll('.manual-content > div').forEach(d => d.style.display = 'none');
+  document.getElementById(tabId).style.display = 'block';
+}
+
+function toggleStep(el) {
+  el.classList.toggle('done');
+  const n = el.getAttribute('data-n') || el.textContent.trim();
+  el.setAttribute('data-n', n);
+  el.textContent = el.classList.contains('done') ? '✓' : n;
+  showToast(el.classList.contains('done') ? '✅ 단계 완료!' : '↩️ 완료 취소');
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.querySelector('.check-box').textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+function saveAndGo(id) {
+  showView('saved');
+}
+
+function renderSavedGrid() {
+  const grid = document.getElementById('saved-grid');
+  const empty = document.getElementById('saved-empty');
+  const count = document.getElementById('saved-count');
+  count.textContent = savedManuals.length + '개';
+
+  if (savedManuals.length === 0) {
+    grid.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.style.display = 'grid';
+
+  grid.innerHTML = savedManuals.map(m => `
+    <div class="saved-card" onclick="viewSaved(${m.id})">
+      <div class="saved-card-icon">${m.icon}</div>
+      <div class="saved-card-name">${m.name || m.inputModel}</div>
+      <div class="saved-card-model">${m.model || m.inputModel} · ${m.category || ''}</div>
+      <div style="margin-bottom:8px;"><span class="tag tag-blue">${m.department || '전 병동'}</span></div>
+      <div style="font-size:11px;color:var(--gray-400);">생성일: ${m.createdAt}</div>
+    </div>
+  `).join('');
+}
+
+function viewSaved(id) {
+  const m = savedManuals.find(x => x.id === id);
+  if (!m) return;
+  showView('generator');
+  document.getElementById('loading-state').style.display = 'none';
+  renderManual(m);
+  document.getElementById('topbar-title').textContent = m.name || m.inputModel;
+  document.getElementById('topbar-crumb').textContent = 'MedTrain › 매뉴얼 › ' + (m.name || m.inputModel);
+}
+
+function updateSidebarNav() {
+  const section = document.getElementById('saved-nav-section');
+  const list = document.getElementById('equip-nav-list');
+  if (savedManuals.length > 0) {
+    section.style.display = 'block';
+    list.innerHTML = savedManuals.map(m => `
+      <div class="equip-nav-item" onclick="viewSaved(${m.id})">
+        <div class="equip-nav-dot inprogress"></div>
+        ${m.icon} ${m.name || m.inputModel}
+      </div>
+    `).join('');
+  } else {
+    section.style.display = 'none';
+  }
+}
+
+function printManual() { window.print(); }
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Enter key support
+document.getElementById('model-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateManual();
+});
+
+// ── DI-2000 PRESET MANUAL (이미지 기반) ──
+const di2000Manual = {
+  id: 20000101,
+  inputModel: 'DI-2000',
+  name: 'DI-2000 주입 펌프',
+  model: 'DI-2000',
+  category: '수액 주입 펌프 (Infusion Pump)',
+  department: '전 병동 · 응급실 · 중환자실',
+  overview: 'DI-2000은 소형 경량의 정밀 수액 주입 펌프로, IV 세트를 이용해 설정된 유량(F.Rate)과 총 주입량(Total Vol)으로 약물을 정확하게 주입합니다. BOLUS, PAUSE, KEY LOCK, TITRATION, MICRO MODE 등 다양한 임상 기능을 지원합니다.',
+  icon: '💊',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videoUrl: 'https://www.youtube.com/watch?v=dkHTQYolZ3w&t=106s',
+  specs: [
+    { label: '장비 유형', value: '연동식 수액 주입 펌프' },
+    { label: '유량 설정 범위', value: '0.1 ~ 999 ml/h (Micro Mode: 0.1 ml/h 단위)' },
+    { label: '총 주입량(T.Vol)', value: '1 ~ 9999 ml / NO.LIMIT(----) 설정 가능' },
+    { label: '주요 버튼', value: 'SEL, Start, Stop/Clear, Up/Down, Bolus, R.TIME, ON/OFF' },
+    { label: 'KEY LOCK', value: '장치 후면 잠금 + Stop/Clear·ON/OFF 버튼만 활성화' },
+    { label: 'Micro Mode', value: 'Stop/Clear + SEL 동시 입력 → 0.1 ml/h 단위 미세 조절' },
+    { label: '주입 세트', value: 'IV Set (Sub-Door 슬롯 삽입 방식)' },
+    { label: '디스플레이', value: 'F.Rate(ml/h) / T.Vol(ml) / I.Vol(ml) / R.TIME 창 전환' }
+  ],
+  procedures: [
+    {
+      title: '전원 켜기 (Power On)',
+      desc: '장비 후면의 전원 포트에 전원을 연결한 뒤, 전면 ON/OFF 버튼을 눌러 전원을 켭니다. 디스플레이가 초기화되며 숫자가 표시되면 정상 기동 상태입니다.',
+      note: '전원 연결 상태에서 ON/OFF 버튼을 누르면 켜집니다. 배터리 작동 여부는 모델 사양을 확인하세요.',
+      warning: null
+    },
+    {
+      title: 'IV Set 삽입',
+      desc: '① 도어를 열고, ② Door Locker를 밀어 Sub-Door를 개방합니다. ③ IV Set 튜브를 IV Set 슬롯에 맞게 삽입한 뒤 Sub-Door를 닫고 잠급니다. 도어가 완전히 닫혔는지 확인합니다.',
+      note: null,
+      warning: 'IV Set이 슬롯에 정확히 안착되지 않으면 주입 오류 또는 알람이 발생합니다. 삽입 후 반드시 도어 잠금 상태를 확인하세요.'
+    },
+    {
+      title: 'F.Rate(유량) 설정',
+      desc: 'SEL 버튼을 눌러 F.Rate(ml/h) 설정 창을 활성화합니다. Up/Down 버튼으로 원하는 유량 수치를 설정합니다. (예: 20 ml/h)',
+      note: 'Micro Mode 활성화 시 0.1 ml/h 단위로 설정 가능합니다.',
+      warning: null
+    },
+    {
+      title: 'TOTAL VOL(총 주입량) 설정',
+      desc: 'SEL 버튼을 다시 눌러 T.Vol(ml) 설정 창으로 이동합니다. Up/Down 버튼으로 총 주입량을 설정합니다. (예: 9999 ml) 제한 없이 사용하려면 T.Vol 창에서 "0"이 표시될 때까지 Down 버튼을 누르면 "----"(NO.LIMIT)으로 전환됩니다.',
+      note: 'NO.LIMIT 모드는 총량 제한 없이 주입이 계속됩니다. 임상적으로 적절한 경우에만 사용하세요.',
+      warning: null
+    },
+    {
+      title: '주입 시작 (Injection Start)',
+      desc: 'Start 버튼을 눌러 주입을 시작합니다. 디스플레이에 현재 F.Rate와 주입 상태가 표시됩니다.',
+      note: null,
+      warning: '주입 시작 전 IV 라인의 공기 제거(priming) 완료 여부를 반드시 확인하세요.'
+    }
+  ],
+  functionKeys: [
+    {
+      title: 'BOLUS 기능',
+      desc: 'BOLUS 버튼을 누르면 설정된 F.Rate로 일시적으로 빠른 주입이 이루어집니다. 버튼에서 손을 떼면 일반 주입 속도로 복귀합니다.'
+    },
+    {
+      title: 'PAUSE(일시정지)',
+      desc: 'BOLUS 버튼(Pause 기능)을 눌러 주입을 일시 정지합니다. 재개하려면 Start 버튼을 누릅니다.'
+    },
+    {
+      title: 'R.TIME(잔여 시간 표시)',
+      desc: 'R.TIME 버튼을 누르면 현재 설정 기준 잔여 주입 시간이 표시됩니다. (예: 1:20 = 1시간 20분)'
+    },
+    {
+      title: 'KEY LOCK',
+      desc: '장비 후면의 KEY LOCK을 활성화하면 LOCK LED가 켜지며 버튼 입력이 잠깁니다. Stop/Clear 및 ON/OFF 버튼만 작동합니다. 잠금 해제는 동일 위치에서 해제.'
+    },
+    {
+      title: 'TITRATION 기능',
+      desc: 'SEL 버튼으로 F.Rate 창 선택 → Start 버튼 → Stop/Clear 버튼 순서로 적정(Titration) 기능을 실행합니다. 유량을 단계적으로 조절할 때 사용합니다.'
+    },
+    {
+      title: '주입량 초기화 (I.Vol Clear)',
+      desc: 'SEL 버튼으로 I.Vol(ml) 창을 표시한 뒤, Stop/Clear 버튼을 눌러 누적 주입량을 0으로 초기화합니다.'
+    },
+    {
+      title: 'MICRO MODE',
+      desc: 'Stop/Clear + SEL 버튼 동시 입력 → SEL 버튼으로 MICRO 모드 진입 → Up/Down으로 수치 조정 → Start 버튼 → SEL 버튼 → F.Rate 창 → BOLUS 버튼으로 "Micro" 표시 확인. 소아·신생아 등 미세 조절이 필요한 환자에게 사용합니다.'
+    }
+  ],
+  troubles: [
+    {
+      title: '알람 발생 — IV Set 삽입 오류',
+      cause: 'IV Set이 슬롯에 올바르게 삽입되지 않았거나 도어가 완전히 잠기지 않은 경우',
+      solution: '주입을 정지하고 도어를 열어 IV Set을 재삽입합니다. Sub-Door와 메인 도어 잠금 상태를 확인 후 재시작합니다.'
+    },
+    {
+      title: '유량 설정이 변경되지 않음',
+      cause: 'KEY LOCK이 활성화된 상태이거나 MICRO MODE가 켜져 있는 경우',
+      solution: '후면 KEY LOCK 해제 여부를 확인합니다. MICRO MODE 해제 후 일반 모드에서 다시 설정합니다.'
+    },
+    {
+      title: '디스플레이에 "----" 표시',
+      cause: 'T.Vol이 NO.LIMIT(무제한) 모드로 설정된 정상 상태',
+      solution: '의도적 설정이라면 정상입니다. 총량 제한이 필요한 경우 SEL 버튼으로 T.Vol 창을 선택 후 Up 버튼으로 수치를 입력합니다.'
+    },
+    {
+      title: '주입 중 갑자기 정지',
+      cause: '설정한 T.Vol 도달, 기포 감지, 폐색(Occlusion) 알람, 또는 배터리 부족',
+      solution: '디스플레이 알람 메시지를 확인합니다. 폐색 시 IV 라인 꼬임 및 클램프 여부 점검. 배터리 부족 시 즉시 전원 연결.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 공기 제거(Priming) 없이 주입 시작 금지',
+      desc: 'IV 라인 내 공기가 제거되지 않은 상태에서 주입을 시작하면 공기색전증(Air Embolism) 위험이 있습니다. 반드시 주입 시작 전 Priming을 완료하세요.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 고위험 약물 투여 시 이중 확인 필수',
+      desc: '인슐린, 헤파린, 모르핀, 칼륨 등 고위험 약물 투여 시 F.Rate와 T.Vol 설정을 2명이 독립적으로 확인(Double-Check)한 후 Start합니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] MICRO MODE — 소아·신생아 전용 확인',
+      desc: 'Micro Mode는 0.1 ml/h 단위의 미세 주입을 위한 기능입니다. 성인 환자에게 의도치 않게 활성화될 경우 과소 투여가 발생할 수 있습니다. 사용 전 반드시 모드를 확인하세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] KEY LOCK 상태에서 알람 발생 시',
+      desc: 'KEY LOCK 상태에서도 Stop/Clear 버튼은 작동합니다. 알람 발생 시 KEY LOCK을 해제하고 원인을 파악한 뒤 재시작하세요.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 장비 이상 발생 시 보고 체계',
+      desc: '장비 오작동 발생 시 즉시 주입을 중단하고 수간호사 및 의료기기팀에 보고합니다. 대체 펌프로 교체 후 이상 내용을 의무기록에 남기고 장비 결함 보고서를 작성합니다.'
+    }
+  ],
+  checklist: [
+    'IV Set 삽입 및 도어 잠금 상태 확인',
+    'F.Rate(유량) 설정값 처방과 일치 여부 확인',
+    'T.Vol(총 주입량) 설정값 확인',
+    'IV 라인 공기 제거(Priming) 완료 확인',
+    '알람 발생 여부 및 디스플레이 정상 표시 확인',
+    'KEY LOCK 상태 확인 (필요 시 잠금)',
+    '주입 완료 후 I.Vol 초기화 및 장비 소독'
+  ]
+};
+
+// ── DI-6000V PRESET MANUAL ──
+const di6000vManual = {
+  id: 20000102,
+  inputModel: 'DI-6000V',
+  name: 'DI-6000V 주입 펌프',
+  model: 'DI-6000V',
+  category: '수액 주입 펌프 (Volumetric Infusion Pump)',
+  department: '전 병동 · 응급실 · 중환자실 · 수술실',
+  overview: 'DI-6000V는 고정밀 용적식 수액 주입 펌프로, 넓은 유량 범위와 직관적인 컬러 터치 인터페이스를 통해 다양한 임상 환경에서 안전하고 정밀한 약물 투여를 지원합니다. 다채널 약물 라이브러리, 자동 공기 감지, KVO(Keep Vein Open) 기능 등 고급 안전 기능을 탑재하고 있습니다.',
+  icon: '💊',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videoUrl: 'https://www.youtube.com/watch?v=GdnWKh-WnUQ',
+  specs: [
+    { label: '장비 유형', value: '용적식 수액 주입 펌프 (Volumetric)' },
+    { label: '유량 설정 범위', value: '0.1 ~ 1200 ml/h' },
+    { label: '총 주입량(T.Vol)', value: '0.1 ~ 9999 ml / NO.LIMIT 설정 가능' },
+    { label: '주입 정확도', value: '±5% 이내' },
+    { label: '디스플레이', value: '컬러 LCD 터치스크린' },
+    { label: '알람 기능', value: '기포 감지, 폐색, 도어 열림, 배터리 부족, 주입 완료' },
+    { label: 'KVO 기능', value: '주입 완료 후 자동 KVO 모드 전환 (설정 유량 유지)' },
+    { label: '배터리', value: '내장 Li-ion, AC 전원 차단 시 자동 배터리 전환' },
+    { label: '주입 세트', value: 'DI 전용 IV Set (20 drop/ml 표준)' },
+    { label: '소독 방법', value: '70% 이소프로판올 표면 닦기 (침수 금지)' }
+  ],
+  procedures: [
+    {
+      title: '전원 켜기 및 자가 점검',
+      desc: 'AC 전원 케이블을 연결한 뒤 전원 버튼을 눌러 장비를 켭니다. 부팅 시 자동 자가 점검(Self-Test)이 실행되며, 화면에 정상 완료 메시지가 표시되면 사용 준비가 된 상태입니다. 알람음과 함께 모든 표시등이 점등되는지 확인합니다.',
+      note: '자가 점검 중 오류가 표시되면 장비를 사용하지 말고 즉시 의료기기팀에 보고하세요.',
+      warning: null
+    },
+    {
+      title: 'IV Set 장착',
+      desc: '도어 열기 버튼을 눌러 펌프 도어를 개방합니다. IV Set의 드립 챔버가 절반 이상 채워진 것을 확인 후, 튜브를 펌프 슬롯에 위에서 아래 방향으로 끼웁니다. 도어를 닫아 잠금 상태를 확인합니다.',
+      note: null,
+      warning: 'IV Set 장착 전 반드시 공기 제거(Priming)를 완료하세요. 공기가 포함된 상태로 주입하면 공기색전증 위험이 있습니다.'
+    },
+    {
+      title: '환자 정보 및 약물 설정',
+      desc: '화면에서 환자 체중(kg)을 입력합니다 (용량 기반 투여 시). 약물 라이브러리에서 투여할 약물을 선택하거나, 수동 모드에서 농도와 투여 용량을 직접 입력합니다.',
+      note: '약물 라이브러리 사용 시 농도·용량 범위 초과 경고가 자동으로 표시됩니다.',
+      warning: null
+    },
+    {
+      title: 'F.Rate(유량) 및 T.Vol(총량) 설정',
+      desc: '화면의 F.Rate 항목을 터치하여 원하는 유량(ml/h)을 숫자 키패드로 입력합니다. 이어서 T.Vol 항목을 터치하여 총 주입량(ml)을 입력합니다. 무제한 주입이 필요한 경우 T.Vol을 "NO LIMIT"으로 설정합니다.',
+      note: 'KVO 유량은 별도 메뉴에서 설정할 수 있으며, 기본값은 1 ml/h입니다.',
+      warning: null
+    },
+    {
+      title: '설정 확인 및 주입 시작',
+      desc: '화면에 표시된 F.Rate, T.Vol, 약물명을 최종 확인합니다. 처방과 일치하면 START 버튼을 눌러 주입을 시작합니다. 주입 중 화면에 경과 주입량(I.Vol)과 잔여 시간(R.Time)이 실시간으로 표시됩니다.',
+      note: null,
+      warning: '고위험 약물 투여 시 START 전에 반드시 2인 확인(Double-Check)을 수행하세요.'
+    },
+    {
+      title: '주입 완료 및 장비 정리',
+      desc: '주입 완료 알람이 울리면 STOP 버튼을 눌러 주입을 종료합니다. IV Set을 제거하고 IV 라인을 정리합니다. 전원을 끄기 전 I.Vol(주입 완료량)을 의무기록에 기재합니다. 장비 표면을 소독 후 충전 거치대에 보관합니다.',
+      note: 'KVO 모드로 전환된 경우 알람이 울려도 주입이 지속됩니다. 반드시 STOP 버튼을 눌러 완전히 종료하세요.',
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: '폐색(Occlusion) 알람',
+      cause: 'IV 라인 꺾임, 클램프 잠김, 정맥 내 카테터 막힘, 또는 필터 막힘',
+      solution: 'STOP 버튼으로 주입 중단 → IV 라인 전체를 시각적으로 점검 → 꺾임/클램프 해제 → 카테터 위치 확인 → 원인 해결 후 재시작. 반복 발생 시 의사에게 보고.'
+    },
+    {
+      title: '기포(Air) 감지 알람',
+      desc: 'IV 라인 또는 드립 챔버 내 공기 유입',
+      cause: 'IV Set 교체 후 Priming 미완료, 수액백 비워짐, 연결부 느슨함',
+      solution: 'STOP → 도어 열기 → IV Set 제거 → 기포 구간 수동 제거 후 재장착 → Priming 재시행 → 재시작.'
+    },
+    {
+      title: '도어 열림 알람',
+      cause: '펌프 도어가 완전히 닫히지 않았거나 IV Set이 올바르게 장착되지 않은 경우',
+      solution: 'IV Set이 슬롯에 정확히 삽입되었는지 확인 후 도어를 완전히 닫아 잠급니다. "딸깍" 소리가 나야 정상 잠금 상태입니다.'
+    },
+    {
+      title: '배터리 부족 경고',
+      cause: '내장 배터리 잔량 20% 미만',
+      solution: '즉시 AC 전원에 연결합니다. 전원 연결 없이 계속 사용 시 주입이 중단될 수 있습니다. 충전 중에도 정상 작동합니다.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] Priming 없이 주입 시작 금지',
+      desc: 'IV Set 장착 또는 교체 후 반드시 공기 제거(Priming)를 완료하세요. 라인 내 공기 주입은 공기색전증을 유발하여 생명을 위협할 수 있습니다.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 고위험 약물 — 2인 확인(Double-Check) 필수',
+      desc: '인슐린, 헤파린, 칼륨, 마약성 진통제 등 고위험 약물 투여 시, F.Rate·T.Vol·약물명을 2명이 독립적으로 확인한 후 START합니다. 확인 서명을 의무기록에 남기세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] KVO 모드 — 주입 완료 알람 후에도 주입 지속',
+      desc: 'T.Vol 도달 시 KVO 모드로 자동 전환되어 저속 주입이 계속됩니다. 주입 완료 알람 후 반드시 STOP 버튼을 눌러 완전히 종료하고 IV Set을 제거하세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 약물 라이브러리 미등록 약물 수동 입력 시',
+      desc: '라이브러리에 없는 약물을 수동 입력할 경우 농도·용량 범위 자동 경고가 작동하지 않습니다. 처방 원본과 계산값을 반드시 이중 확인하세요.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 장비 이상 보고 체계',
+      desc: '알람이 반복 발생하거나 자가 점검 오류가 표시되면 즉시 사용을 중단하고 의료기기팀(내선 담당자)에 보고합니다. 대체 장비로 교체 후 이상 내용을 장비 결함 보고서에 기록합니다.'
+    }
+  ],
+  checklist: [
+    'IV Set 장착 및 도어 잠금 상태 확인',
+    'Priming(공기 제거) 완료 확인',
+    'F.Rate 및 T.Vol 설정값 처방 일치 여부 확인',
+    '고위험 약물 2인 확인(Double-Check) 서명',
+    '알람 발생 여부 및 디스플레이 정상 표시 확인',
+    '배터리/AC 전원 연결 상태 확인',
+    '주입 완료 후 I.Vol 기록 및 장비 소독'
+  ]
+};
+
+// ── 메디아나 M40 PRESET MANUAL ──
+const medianaM40Manual = {
+  id: 20000103,
+  inputModel: '메디아나 M40',
+  name: '메디아나 M40 환자 모니터',
+  model: 'Mediana M40',
+  category: '다기능 환자 모니터 (Multi-Parameter Patient Monitor)',
+  department: '전 병동 · 응급실 · 중환자실 · 수술실 · 회복실',
+  overview: '메디아나 M40은 ECG, SpO₂, NIBP, 체온, 호흡수를 동시에 모니터링하는 다기능 환자 감시 장치입니다. 컬러 터치스크린과 직관적인 메뉴 구조로 신속한 설정이 가능하며, 알람 커스터마이징 및 트렌드 데이터 저장 기능을 지원합니다.',
+  icon: '🖥️',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videos: [
+    { title: '① 기본 조작', url: 'https://www.youtube.com/watch?v=VpXvD6afwPs&list=PLab_tuVaKddScxUd8CWc8IlaZUEDk7kiJ&index=9' },
+    { title: '② ECG 측정', url: 'https://www.youtube.com/watch?v=g_UrCYjibgA&list=PLab_tuVaKddScxUd8CWc8IlaZUEDk7kiJ&index=8' },
+    { title: '③ SpO₂ 측정', url: 'https://www.youtube.com/watch?v=0oFcA1sKdRc&list=PLab_tuVaKddScxUd8CWc8IlaZUEDk7kiJ&index=7' },
+    { title: '④ NIBP 측정', url: 'https://www.youtube.com/watch?v=QYjtAGHtLkY&list=PLab_tuVaKddScxUd8CWc8IlaZUEDk7kiJ&index=6' },
+    { title: '⑤ 알람 설정', url: 'https://www.youtube.com/watch?v=CSReM5OGxuU&list=PLab_tuVaKddScxUd8CWc8IlaZUEDk7kiJ&index=5' }
+  ],
+  specs: [
+    { label: '모니터링 파라미터', value: 'ECG(12유도), SpO₂, NIBP, 체온(2채널), 호흡수(RR)' },
+    { label: '화면', value: '12.1인치 컬러 TFT 터치스크린' },
+    { label: 'ECG 유도', value: '3/5/12 유도 선택, 부정맥 자동 분석' },
+    { label: 'SpO₂ 측정 범위', value: '0 ~ 100%, 정확도 ±2%(70~100% 구간)' },
+    { label: 'NIBP 측정 방식', value: '오실로메트릭, 자동/수동/연속 모드' },
+    { label: '체온 측정 범위', value: '10 ~ 50°C (탐침 방식)' },
+    { label: '트렌드 저장', value: '최대 72시간 파형 및 수치 기록' },
+    { label: '배터리', value: '내장 Li-ion, 완충 시 약 4시간 작동' },
+    { label: '알람', value: '3단계(위험/경고/주의), 음향·시각 동시 알람' },
+    { label: '통신', value: 'RS-232, USB, 네트워크(옵션)' }
+  ],
+  procedures: [
+    {
+      title: '전원 켜기 및 환자 정보 입력',
+      desc: '전원 버튼을 눌러 장비를 켭니다. 부팅 후 메인 화면에서 [환자 정보] 메뉴를 선택하여 환자 ID, 성명, 생년월일, 성별을 입력합니다. 신규 환자로 설정 시 이전 환자 데이터를 반드시 삭제합니다.',
+      note: '환자 정보 미입력 시 모니터링 데이터가 올바른 환자에게 귀속되지 않을 수 있습니다.',
+      warning: null
+    },
+    {
+      title: 'ECG 전극 연결',
+      desc: '5전극 케이블 기준 — RA(흰색): 우상지, LA(검정): 좌상지, RL(초록): 우하지, LL(빨강): 좌하지, V(갈색): 흉부 V 유도. 전극 부착 전 피부를 알코올로 닦고 건조 후 부착합니다. 화면에서 ECG 파형의 베이스라인이 안정적인지 확인합니다.',
+      note: '리드 오프(Lead Off) 알람 발생 시 해당 전극 접촉 상태를 즉시 확인합니다.',
+      warning: null
+    },
+    {
+      title: 'SpO₂ 프로브 연결',
+      desc: 'SpO₂ 프로브를 환자의 손가락(또는 귀, 이마)에 부착합니다. 프로브 케이블을 모니터 SpO₂ 포트에 연결합니다. 화면에서 맥파(Pleth) 파형과 SpO₂ 수치, 맥박수가 표시되는지 확인합니다.',
+      note: '매니큐어, 손발톱 변색, 심한 말초순환 장애 시 측정 오류가 발생할 수 있습니다. 이 경우 프로브 위치를 변경하세요.',
+      warning: null
+    },
+    {
+      title: 'NIBP(비침습 혈압) 측정',
+      desc: '환자 팔 둘레에 맞는 커프(소아/성인/대형)를 선택하여 상완에 감습니다. 커프 케이블을 NIBP 포트에 연결합니다. [NIBP 시작] 버튼을 눌러 측정을 시작합니다. 자동 측정 간격(예: 15분, 30분, 1시간)을 설정할 수 있습니다.',
+      note: null,
+      warning: '측정 중 해당 팔에 IV 라인, 혈액투석 접근로, 림프절 절제 부위가 있는 경우 반대 팔에서 측정하세요.'
+    },
+    {
+      title: '알람 한계값 설정',
+      desc: '[알람] 메뉴에서 각 파라미터의 상한/하한 알람값을 환자 상태에 맞게 조정합니다. 변경 후 저장 버튼을 눌러 설정을 확정합니다. 알람 소리 크기와 알람 일시정지(Pause) 시간도 여기서 설정합니다.',
+      note: '알람 한계값을 임의로 넓게 설정하거나 알람을 무음으로 두면 위험 상황을 놓칠 수 있습니다.',
+      warning: '알람을 영구적으로 끄지 마세요. 최대 2분 일시정지만 허용됩니다.'
+    },
+    {
+      title: '트렌드 확인 및 장비 종료',
+      desc: '[트렌드] 메뉴에서 최대 72시간의 파라미터 변화 기록을 확인합니다. 환자 이송 또는 모니터링 종료 시 [환자 해제] 후 전원을 끄고 모든 케이블·커프를 정리합니다. 장비 표면을 소독 후 충전 거치대에 보관합니다.',
+      note: null,
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: 'ECG — 노이즈 및 베이스라인 이동',
+      cause: '전극 접촉 불량, 환자 움직임, 피부 전처리 부족, 근전도(EMG) 간섭',
+      solution: '전극 재부착 및 피부 전처리 재시행. 환자 이완 유도. 50/60Hz AC 필터 활성화 확인. 리드 케이블 꺾임 여부 점검.'
+    },
+    {
+      title: 'SpO₂ — 측정 불가 또는 낮은 신호',
+      cause: '말초 혈액순환 저하, 손가락 움직임, 강한 외부 광원, 프로브 위치 불량',
+      solution: '프로브를 이마·귀 등 다른 부위로 변경. 외부 광원 차단. 신호 강도(Signal Strength) 바가 낮으면 프로브 재부착. 저체온 환자는 의사에게 보고 후 처치.'
+    },
+    {
+      title: 'NIBP — 측정 실패 또는 오류',
+      cause: '커프 사이즈 부적절, 커프 연결 느슨함, 측정 중 팔 움직임, 부정맥',
+      solution: '환자 팔 둘레에 맞는 커프로 교체. 케이블 재연결. 측정 중 환자 팔 고정 안내. 부정맥 환자는 수동 청진 혈압 측정 병행.'
+    },
+    {
+      title: '알람이 계속 울리고 꺼지지 않음',
+      cause: '알람 원인이 해소되지 않은 상태에서 무시하거나, 알람 한계값이 환자 상태에 비해 너무 좁게 설정됨',
+      solution: '알람 원인 파라미터를 먼저 임상적으로 평가합니다. 환자 상태가 안정적이라면 알람 한계값을 적절히 재조정합니다. 알람이 생리적 이상을 반영한다면 즉시 의사에게 보고.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 알람 영구 무음 또는 무단 비활성화 금지',
+      desc: '알람을 끄거나 영구 무음 처리하면 환자의 위험 상황(심정지, 저산소혈증 등)을 즉각 인지하지 못합니다. 알람 일시정지는 최대 2분까지만 허용되며, 반드시 원인을 확인한 후 해제하세요.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] MRI 환경 내 반입 금지',
+      desc: '메디아나 M40은 MR 비호환 장비입니다. MRI 검사실(자기장 발생 구역) 반입 시 발사체 효과(Missile Effect)로 인한 중상·사망 위험이 있습니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 환자 교체 시 이전 데이터 삭제',
+      desc: '다른 환자에게 장비를 사용하기 전에 반드시 [환자 해제] 또는 [새 환자] 메뉴를 통해 이전 환자 데이터를 삭제하세요. 미삭제 시 데이터 혼동으로 오진 위험이 있습니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] NIBP — 측정 금기 부위',
+      desc: '정맥주사 중인 팔, 동정맥루(AVF), 림프절 절제 부위, 혈관 손상 부위에는 혈압 커프를 감지 마세요. 해당 부위 압박은 혈류 차단 및 혈관 손상을 유발할 수 있습니다.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 배터리 운용 주의',
+      desc: '배터리 모드로 이동 중 사용 시 잔량을 수시로 확인하세요. 배터리 잔량 20% 미만 시 경고가 표시됩니다. 장기 보관 시 완전 방전 상태로 두지 말고, 월 1회 이상 충전을 유지하세요.'
+    }
+  ],
+  checklist: [
+    '전원 켜기 및 자가 점검 정상 완료 확인',
+    '환자 정보 입력 (이전 환자 데이터 삭제 확인)',
+    'ECG 전극 부착 및 파형 안정 확인',
+    'SpO₂ 프로브 연결 및 수치 표시 확인',
+    'NIBP 커프 연결 및 사이즈 적절성 확인',
+    '알람 한계값 환자 상태에 맞게 조정 확인',
+    '배터리/AC 전원 연결 상태 확인'
+  ]
+};
+
+// ── AIRVO 2 PRESET MANUAL ──
+const airvo2Manual = {
+  id: 20000104,
+  inputModel: 'AIRVO 2',
+  name: 'AIRVO 2 고유량 산소 치료기',
+  model: 'Fisher & Paykel AIRVO 2',
+  category: '고유량 비강 캐뉼라 산소 치료 장치 (High Flow Nasal Cannula, HFNC)',
+  department: '내과병동 · 호흡기내과 · 중환자실 · 응급실',
+  overview: 'AIRVO 2는 Fisher & Paykel Healthcare의 고유량 비강 캐뉼라(HFNC) 치료 장치로, 최대 60 L/min의 가온·가습된 공기 또는 산소를 환자에게 공급합니다. 직관적인 터치스크린과 자동 가습 제어(Autofill) 기능을 탑재하여 일반 병동부터 중환자실까지 다양한 임상 환경에서 사용됩니다.',
+  icon: '🫁',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videoUrl: 'https://www.youtube.com/watch?v=vKHhAKJEozQ',
+  specs: [
+    { label: '장비 유형', value: '고유량 비강 캐뉼라 가온·가습 치료 장치 (HFNC)' },
+    { label: '유량 설정 범위', value: '2 ~ 60 L/min (공기 단독 또는 공기+O₂ 혼합)' },
+    { label: '온도 설정', value: '31°C / 34°C / 37°C (3단계 선택)' },
+    { label: '가습 방식', value: '능동 가온 가습 (MR290 챔버 + 가열 와이어 회로)' },
+    { label: '산소 연결', value: '벽면 O₂ 포트 또는 산소통 연결, 유량계 별도 사용' },
+    { label: 'FiO₂ 설정', value: '산소 유량계로 0.21 ~ 1.0 조절 (공기 유량 대비 혼합)' },
+    { label: '디스플레이', value: '컬러 터치스크린, 현재 유량·온도·가습 상태 표시' },
+    { label: '물 공급', value: '증류수 수동 주입 또는 Autofill 자동 공급 방식' },
+    { label: '회로', value: 'Optiflow 비강 캐뉼라 + 가열 와이어 호흡 회로 (단회용)' },
+    { label: '소독', value: '장비 표면 70% 이소프로판올, 회로 및 챔버는 매 환자 교체' }
+  ],
+  procedures: [
+    {
+      title: '장비 조립 — 가습 챔버 및 회로 연결',
+      desc: '① MR290 가습 챔버를 AIRVO 2 본체 챔버 슬롯에 끼웁니다. ② 가열 와이어 호흡 회로(튜브)를 챔버 출구에 연결합니다. ③ 회로 반대쪽 끝에 환자 사이즈에 맞는 Optiflow 비강 캐뉼라를 연결합니다. ④ 가열 와이어 커넥터를 본체 히터 포트에 꽂습니다.',
+      note: '회로 및 캐뉼라는 환자 1인 1회용입니다. 재사용 및 환자 간 공유 금지.',
+      warning: null
+    },
+    {
+      title: '증류수 주입',
+      desc: '증류수(Sterile Water for Irrigation) 백을 Autofill 연결 튜브에 연결하거나, 수동 주입구를 열어 챔버에 직접 부어 MAX 눈금까지 채웁니다. 증류수 백이 바닥나면 알람이 발생합니다.',
+      note: '반드시 멸균 증류수(Sterile Water)만 사용하세요. 일반 수돗물·생리식염수 사용 시 챔버 손상 및 감염 위험이 있습니다.',
+      warning: null
+    },
+    {
+      title: '산소 연결 및 FiO₂ 설정',
+      desc: '벽면 O₂ 포트에 산소 유량계(Flowmeter)를 연결한 뒤, AIRVO 2 본체 측면 O₂ 입력 포트에 산소 공급 튜브를 연결합니다. 처방된 FiO₂에 따라 산소 유량계 수치를 조절합니다. (예: 총 유량 40 L/min, FiO₂ 0.4 목표 시 O₂ 유량 ≈ 15~16 L/min)',
+      note: 'FiO₂는 공기 유량과 산소 유량의 혼합 비율로 결정됩니다. 정확한 FiO₂ 계산은 처방 의사와 확인하세요.',
+      warning: null
+    },
+    {
+      title: '전원 켜기 및 유량·온도 설정',
+      desc: '전원 버튼을 눌러 장비를 켭니다. 터치스크린에서 [유량(Flow)] 항목을 터치하여 처방된 유량(L/min)을 설정합니다. [온도(Temp)] 항목에서 37°C(중환자·성인 표준), 34°C(경증), 31°C(소아) 중 처방에 따라 선택합니다. 워밍업(가열) 완료 알림이 뜨면 환자 적용 준비 완료입니다.',
+      note: '워밍업에 약 2~5분 소요됩니다. 워밍업 전에 캐뉼라를 환자에게 적용하면 차가운 가스가 공급될 수 있습니다.',
+      warning: null
+    },
+    {
+      title: '캐뉼라 적용 및 환자 모니터링',
+      desc: '워밍업 완료 후 Optiflow 비강 캐뉼라를 환자 코에 부드럽게 삽입합니다. 고정 끈으로 캐뉼라가 빠지지 않도록 고정합니다. 환자 SpO₂, 호흡수, 호흡 양상을 치료 시작 후 15~30분 내 재평가합니다.',
+      note: '캐뉼라 팁이 비강 내벽에 닿지 않도록 합니다. 너무 깊이 삽입 시 점막 손상 위험.',
+      warning: '고유량 치료 중 환자가 구토하거나 의식이 저하되면 즉시 캐뉼라를 제거하고 적절한 기도 유지 조치를 취하세요.'
+    },
+    {
+      title: '치료 종료 및 장비 정리',
+      desc: '의사 처방에 따라 치료를 종료합니다. 캐뉼라를 제거하고 회로, 챔버를 본체에서 분리하여 의료폐기물로 처리합니다. 본체 표면을 소독액으로 닦고 보관합니다.',
+      note: null,
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: '물 부족(Water Low) 알람',
+      cause: '가습 챔버 내 증류수 소진 또는 Autofill 연결 튜브 막힘',
+      solution: '즉시 멸균 증류수를 챔버 MAX 눈금까지 보충합니다. Autofill 방식 사용 시 공급 백 잔량 및 연결 튜브 꼬임 여부를 확인합니다.'
+    },
+    {
+      title: '회로 과응결(응결수 역류)',
+      cause: '가열 와이어 회로 온도 불균형, 실내 온도가 너무 낮은 경우',
+      solution: '회로를 살짝 흔들어 응결수를 챔버 방향으로 이동시킵니다. 온도 설정을 한 단계 높이거나 실내 환경을 확인합니다. 응결수가 환자 기도로 유입되지 않도록 주의합니다.'
+    },
+    {
+      title: '유량 미달 또는 흐름 없음 알람',
+      cause: '회로 꺾임, 캐뉼라 막힘, 산소 공급 차단, 챔버 연결 불량',
+      solution: '회로 전체 경로의 꺾임 및 연결 상태 점검. 산소 벽면 포트 공급 압력 확인. 챔버 재장착 후 재시작.'
+    },
+    {
+      title: '환자 불편감 — 코 건조·통증',
+      cause: '온도 또는 유량 설정이 환자에게 맞지 않는 경우',
+      solution: '온도를 37°C로 높이거나 유량을 점진적으로 증량합니다. 비강 점막 보습제 적용 여부를 의사와 상의합니다. 캐뉼라 고정 끈이 너무 조이지 않는지 확인합니다.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 일반 수돗물·생리식염수 사용 금지',
+      desc: '챔버에는 반드시 멸균 증류수(Sterile Water for Irrigation)만 사용해야 합니다. 수돗물 사용 시 미네랄 침착으로 챔버가 손상되고 세균 오염으로 폐렴 등 감염 위험이 발생합니다.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 의식 저하·구토 반사 소실 환자에 단독 적용 금지',
+      desc: '삼킴 반사나 구토 반사가 소실된 환자에게 HFNC 단독 적용 시 흡인 위험이 높습니다. 반드시 의사의 판단 하에 적용 여부를 결정하고, 적용 중 지속적으로 의식 및 호흡 상태를 감시하세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 회로 및 캐뉼라 — 환자 1인 1회용',
+      desc: '호흡 회로, 가습 챔버, 비강 캐뉼라는 반드시 환자 1인에 대해 1회만 사용합니다. 환자 간 재사용 시 교차 감염(세균성 폐렴, 바이러스 전파) 위험이 있습니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 치료 시작 전 워밍업 완료 확인',
+      desc: '전원 켜고 즉시 캐뉼라를 환자에게 적용하면 워밍업 전 차가운 고유량 가스가 기도에 직접 공급되어 기도 자극 및 기관지 연축을 유발할 수 있습니다. 워밍업 완료 알림 후 적용하세요.'
+    },
+    {
+      level: 'info',
+      title: '[정보] HFNC 치료 효과 재평가 기준',
+      desc: '치료 시작 30분~1시간 후 SpO₂, 호흡수(목표: <25회/분), 보조호흡근 사용 여부를 평가합니다. 개선이 없거나 악화될 경우 즉시 의사에게 보고하고 비침습적 양압환기(NIV) 또는 기관삽관 여부를 의사와 논의하세요.'
+    }
+  ],
+  checklist: [
+    '가습 챔버(MR290) 장착 및 회로 연결 확인',
+    '멸균 증류수 MAX 눈금까지 주입 확인',
+    '산소 연결 및 FiO₂ 처방값 일치 확인',
+    '유량·온도 설정 처방값 일치 확인',
+    '워밍업 완료 후 캐뉼라 적용 확인',
+    '알람 발생 여부 및 회로 응결수 여부 확인',
+    '치료 시작 30분 후 SpO₂·호흡수 재평가 기록'
+  ]
+};
+
+// ── BioCon-700 PRESET MANUAL (잔뇨측정기) ──
+const biocon700Manual = {
+  id: 20000105,
+  inputModel: 'BioCon-700',
+  name: 'BioCon-700 휴대용 잔뇨측정기',
+  model: 'MCube Technology BioCon-700',
+  category: '휴대용 방광 초음파 잔뇨측정기 (Portable Bladder Scanner)',
+  department: '내과병동 · 외과병동 · 비뇨기과 · 재활의학과 · 중환자실',
+  overview: 'BioCon-700은 비침습적 초음파 방식으로 방광 내 잔뇨량(PVR, Post-Void Residual)을 측정하는 휴대용 잔뇨측정기입니다. 도뇨(카테터 삽입) 없이 신속하고 정확하게 잔뇨량을 측정할 수 있어 환자의 불편감과 요로감염 위험을 최소화합니다.',
+  icon: '🔊',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videoUrl: 'https://www.youtube.com/watch?v=afqJMLfeX0w',
+  specs: [
+    { label: '장비 유형', value: '휴대용 방광 초음파 잔뇨측정기 (Bladder Scanner)' },
+    { label: '측정 방식', value: '비침습 초음파 (3D 방광 용적 자동 산출)' },
+    { label: '측정 범위', value: '0 ~ 999 ml' },
+    { label: '측정 정확도', value: '±15% 또는 ±15 ml (둘 중 큰 값)' },
+    { label: '프로브 주파수', value: '3.5 MHz 초음파 프로브' },
+    { label: '화면', value: '컬러 LCD, 방광 단면 영상 및 용적(ml) 표시' },
+    { label: '측정 시간', value: '약 1~3초 (자동 계산)' },
+    { label: '배터리', value: '충전식 리튬이온 배터리, 완충 시 약 100회 측정' },
+    { label: '소독', value: '프로브: 초음파 젤 제거 후 알코올 솜 닦기. 본체: 표면 알코올 소독' },
+    { label: '적응증', value: '배뇨 후 잔뇨 확인, 요폐 의심, 신경인성 방광, 배뇨 기능 평가' }
+  ],
+  procedures: [
+    {
+      title: '전원 켜기 및 환자 준비',
+      desc: '전원 버튼을 눌러 장비를 켭니다. 환자에게 측정 목적과 방법을 설명하고 동의를 구합니다. 측정 전 환자가 배뇨를 완료했는지 확인합니다(잔뇨 측정 목적인 경우). 환자를 앙와위(바로 누운 자세)로 눕힙니다.',
+      note: '배뇨 직후 5분 이내에 측정하는 것이 가장 정확합니다.',
+      warning: null
+    },
+    {
+      title: '환자 정보 입력 및 성별 설정',
+      desc: '화면에서 환자 성별(남성/여성)을 선택합니다. 성별에 따라 방광 위치와 주변 해부학 구조가 다르므로 정확한 선택이 필수입니다. 필요 시 환자 ID를 입력합니다.',
+      note: null,
+      warning: '성별을 잘못 설정하면 방광 위치 자동 보정이 잘못 적용되어 측정값 오차가 커집니다. 반드시 확인 후 설정하세요.'
+    },
+    {
+      title: '초음파 젤 도포',
+      desc: '환자의 치골 바로 위(치골결합 상방 약 1~2cm) 복부 피부에 초음파 전도 젤을 충분히 도포합니다. 젤이 부족하면 초음파 신호 전달이 불량해져 측정 오류가 발생합니다.',
+      note: '젤은 체온과 비슷한 온도로 미리 보온하면 환자 불편감을 줄일 수 있습니다.',
+      warning: null
+    },
+    {
+      title: '프로브 위치 설정 및 측정',
+      desc: '프로브 중앙의 화살표 마크가 환자 머리 방향(두측)을 향하도록 잡습니다. 프로브를 젤이 도포된 치골 상부에 수직으로 밀착시킵니다. 측정 버튼을 누르면 자동으로 방광 영상을 획득하고 용적(ml)을 화면에 표시합니다.',
+      note: '화면의 방광 윤곽선(노란 테두리)이 방광을 정확히 감싸는지 확인합니다. 윤곽이 맞지 않으면 프로브 각도를 미세 조정 후 재측정합니다.',
+      warning: null
+    },
+    {
+      title: '측정값 확인 및 기록',
+      desc: '화면에 표시된 잔뇨량(ml)을 확인합니다. 정확도 향상을 위해 2~3회 반복 측정 후 평균값을 기록하는 것을 권장합니다. 결과를 환자 차트에 기록하고 필요 시 의사에게 보고합니다.',
+      note: '일반적으로 잔뇨량 150~200 ml 이상 시 임상적으로 유의미하며 의사 보고가 필요합니다. 기관 프로토콜을 확인하세요.',
+      warning: null
+    },
+    {
+      title: '사용 후 정리 및 소독',
+      desc: '측정 완료 후 환자 복부의 젤을 티슈나 수건으로 닦아냅니다. 프로브 표면의 젤을 제거한 뒤 알코올 솜으로 닦아 소독합니다. 본체 표면도 알코올로 소독 후 충전 거치대에 거치합니다.',
+      note: '프로브를 물에 담그거나 고압증기 멸균(오토클레이브)하지 마세요. 프로브 손상의 원인이 됩니다.',
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: '측정값이 비정상적으로 낮거나 0 ml로 표시',
+      cause: '젤 도포 부족, 프로브 밀착 불량, 프로브 방향 오류, 방광이 실제로 비어 있는 경우',
+      solution: '젤을 충분히 추가 도포 후 프로브를 치골 상부에 수직으로 밀착시켜 재측정. 화살표 방향(두측)을 확인. 방광이 비어있다면 정상 결과일 수 있으므로 임상 상황과 함께 판단.'
+    },
+    {
+      title: '방광 윤곽선이 화면에 잘 표시되지 않음',
+      desc: '방광이 비어 있거나, 비만·복수·수술 반흔으로 인한 초음파 감쇠',
+      cause: '방광이 너무 비어 있거나, 비만·복수·수술 반흔으로 인한 초음파 감쇠',
+      solution: '프로브 각도를 상하좌우로 미세 조정하며 방광 윤곽이 가장 잘 보이는 위치를 찾습니다. 젤을 충분히 추가합니다. 개선되지 않으면 의사에게 도뇨 여부를 문의합니다.'
+    },
+    {
+      title: '배터리 부족 경고',
+      cause: '배터리 잔량 저하',
+      solution: '즉시 충전 케이블을 연결합니다. 충전 중에도 측정이 가능합니다. 완충까지 약 2~3시간 소요됩니다.'
+    },
+    {
+      title: '화면이 켜지지 않음',
+      cause: '배터리 완전 방전 또는 전원 버튼 오작동',
+      solution: '충전 케이블을 연결하고 5~10분 후 전원 버튼을 다시 누릅니다. 반복 발생 시 의료기기팀에 보고합니다.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 임산부 방광 측정 시 각별 주의',
+      desc: '임신 중에는 자궁이 방광 위에 위치하여 측정값이 부정확하거나 자궁을 방광으로 오인할 수 있습니다. 임산부에게 사용 시 반드시 의사 지시 하에 시행하고 결과 해석에 주의하세요.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 프로브 멸균 처리 금지',
+      desc: '프로브를 오토클레이브(고압증기 멸균), 액체에 침수, EO 가스 멸균하지 마세요. 프로브 내부 손상으로 기기가 영구 파손됩니다. 소독은 반드시 알코올 솜 표면 닦기만 시행합니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 성별 설정 오류 시 측정값 부정확',
+      desc: '남성과 여성은 방광 주변 해부학 구조가 다릅니다. 성별을 잘못 입력하면 내부 보정 알고리즘이 오적용되어 측정값 오차가 발생합니다. 측정 전 반드시 성별 설정을 확인하세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 복부 수술 반흔·드레싱 부위 측정 제한',
+      desc: '복부 수술 부위, 상처 드레싱, 삽입된 카테터 주변에는 프로브를 직접 접촉하지 마세요. 초음파 신호 왜곡 및 상처 오염 위험이 있습니다.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 잔뇨량 기준 및 임상 판단',
+      desc: '잔뇨량 150~200 ml 이상은 일반적으로 임상적 개입(간헐적 도뇨 등)이 필요한 기준입니다. 단, 기관 프로토콜과 환자 상태에 따라 의사의 판단이 우선합니다. 측정값만으로 단독 판단하지 마세요.'
+    }
+  ],
+  checklist: [
+    '배터리 충전 상태 확인 (측정 전)',
+    '환자 성별 설정 정확 여부 확인',
+    '배뇨 완료 후 측정 여부 확인 (5분 이내)',
+    '초음파 젤 충분히 도포 확인',
+    '프로브 화살표 방향(두측) 확인',
+    '측정 후 환자 복부 젤 제거 및 프로브 소독',
+    '잔뇨량 150 ml 이상 시 의사 보고 및 기록'
+  ]
+};
+
+// ── CURASYS PRESET MANUAL (음압창상치료기기) ──
+const curasysManual = {
+  id: 20000106,
+  inputModel: 'Curasys',
+  name: 'Curasys 음압창상치료기기',
+  model: 'Curasys NPWT Device',
+  category: '음압창상치료기기 (NPWT, Negative Pressure Wound Therapy)',
+  department: '외과병동 · 중환자실 · 성형외과 · 정형외과 · 상처전문간호',
+  overview: 'Curasys는 음압(Negative Pressure)을 이용하여 만성창상·급성창상·수술 창상의 치유를 촉진하는 음압창상치료기기(NPWT)입니다. 창상 부위에 밀폐 드레싱을 적용하고 지속적 또는 간헐적 음압을 가하여 삼출물을 제거하고 육아조직 형성을 촉진합니다.',
+  icon: '🩹',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  videoUrl: 'https://www.youtube.com/watch?v=SQnIfEjMPWM',
+  specs: [
+    { label: '장비 유형', value: '음압창상치료기기 (NPWT, Negative Pressure Wound Therapy)' },
+    { label: '음압 범위', value: '-50 ~ -200 mmHg (설정 가능)' },
+    { label: '치료 모드', value: '지속(Continuous) / 간헐(Intermittent) / 변동(Variable) 모드' },
+    { label: '캐니스터 용량', value: '300 ml / 500 ml (모델에 따라 상이)' },
+    { label: '알람', value: '누출 감지, 캐니스터 가득 참, 배터리 부족, 막힘(Blockage)' },
+    { label: '배터리', value: '내장 충전식 배터리, 완충 시 약 6~8시간 작동' },
+    { label: '드레싱 키트', value: '폼 드레싱(Foam), 투명 필름(Drape), 흡입 패드, 연결 튜브 (1회용)' },
+    { label: '적응증', value: '만성창상(당뇨발·욕창), 급성창상, 수술창상 개방치료, 피부이식 고정' },
+    { label: '소독', value: '본체·튜브 연결부 알코올 솜 닦기. 드레싱 키트 전 구성품 1회용.' }
+  ],
+  procedures: [
+    {
+      title: '창상 사전 평가 및 드레싱 재료 준비',
+      desc: '의사 처방 확인 후 창상 크기·깊이·삼출물 양상을 평가합니다. 창상 주변 피부를 클렌저로 세정하고 건조합니다. 적절한 크기의 폼 드레싱(Foam)을 창상 크기에 맞게 재단하고, 필요한 소모품(드레이프 필름, 흡입 패드, 캐니스터, 연결 튜브)을 모두 준비합니다.',
+      note: '폼 드레싱은 창상 내에 완전히 맞도록 재단합니다. 창상 주변 정상 피부가 노출되지 않도록 필름을 충분히 크게 적용합니다.',
+      warning: null
+    },
+    {
+      title: '폼 드레싱 적용',
+      desc: '재단된 폼 드레싱을 창상 내부에 빈틈 없이 채웁니다. 감염 창상의 경우 의사 지시에 따라 항균 폼(Silvercel 등)을 사용합니다. 폼 드레싱이 창상 가장자리를 넘어 정상 피부 위에 올라가지 않도록 합니다.',
+      note: null,
+      warning: '폼 드레싱을 노출된 혈관, 신경, 장기 위에 직접 올려놓지 마세요. 해당 구조물을 비흡수성 인터페이스 레이어로 먼저 보호한 후 폼을 적용하세요.'
+    },
+    {
+      title: '밀폐 필름 드레이프 부착',
+      desc: '투명 필름 드레이프를 폼 드레싱 위에 덮어 창상 주변 정상 피부에 완전히 밀착시킵니다. 필름은 창상 가장자리에서 3~5 cm 이상 겹쳐서 부착합니다. 손가락으로 부드럽게 눌러 공기가 새지 않도록 완전히 밀봉합니다.',
+      note: '주름지거나 공기가 남아 있으면 음압 유지가 불가능합니다. 밀폐 여부를 손으로 가볍게 눌러 확인하세요.',
+      warning: null
+    },
+    {
+      title: '흡입 패드 및 튜브 연결',
+      desc: '필름 드레이프 위에 흡입 패드(SensaT.R.A.C. Pad) 부착 위치를 선정합니다. 필름 위 지정 위치에 작은 구멍을 뚫고 흡입 패드를 단단히 부착합니다. 흡입 튜브를 흡입 패드와 캐니스터에 각각 연결합니다. 캐니스터를 Curasys 본체에 장착합니다.',
+      note: '튜브가 꺾이거나 눌리지 않도록 환자 체위를 고려하여 튜브 경로를 정리합니다.',
+      warning: null
+    },
+    {
+      title: '전원 켜기 및 음압 설정 후 치료 시작',
+      desc: '전원 버튼을 눌러 Curasys를 켭니다. 화면에서 처방된 음압(-125 mmHg 표준, 의사 지시에 따라 조정)과 치료 모드(지속/간헐)를 설정합니다. START 버튼을 누르면 음압이 가해지기 시작합니다. 폼 드레싱이 쪼그라들며 창상에 밀착되는 것을 육안으로 확인합니다.',
+      note: '치료 시작 후 5분 이내에 폼이 수축하지 않으면 누출이 발생한 것입니다. 필름 테두리를 재점검하세요.',
+      warning: '음압이 처방 범위를 초과하도록 임의 조정하지 마세요. 과도한 음압은 창상 주변 조직 손상을 유발합니다.'
+    },
+    {
+      title: '드레싱 교환 및 장비 정리',
+      desc: '드레싱 교환 주기는 일반적으로 48~72시간(감염 창상은 24시간마다)이며 의사 처방에 따릅니다. 교환 시 STOP 버튼으로 음압을 해제하고 필름과 폼을 제거합니다. 창상 상태(육아조직·삼출물·감염 징후)를 평가 후 기록합니다. 사용된 캐니스터·드레싱은 의료폐기물함에 처리합니다.',
+      note: '폼 제거 시 창상 조직이 폼에 달라붙어 있을 수 있습니다. 무리하게 당기지 말고 생리식염수로 적셔 부드럽게 제거합니다.',
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: '누출(Leak) 알람 — 음압 유지 안 됨',
+      cause: '필름 드레이프 밀봉 불량, 튜브 연결 느슨함, 피부 주름·돌출 부위의 필름 들뜸',
+      solution: '튜브 연결부를 재확인하고 단단히 잠급니다. 필름 테두리를 손가락으로 눌러 밀착시킵니다. 들뜬 부위가 있으면 추가 필름을 덧붙여 밀봉합니다. 해결되지 않으면 드레싱 전체를 재적용합니다.'
+    },
+    {
+      title: '캐니스터 가득 참(Full) 알람',
+      cause: '삼출물이 캐니스터 최대 용량에 도달',
+      solution: '즉시 STOP 버튼으로 음압 해제 → 캐니스터 튜브를 클램핑 → 캐니스터 교체 → 재연결 후 START. 교체된 캐니스터는 삼출물 양을 기록 후 의료폐기물 처리.'
+    },
+    {
+      title: '막힘(Blockage) 알람',
+      cause: '튜브 꺾임, 폼 드레싱 과포화, 삼출물 굳음으로 인한 튜브 막힘',
+      solution: '튜브 전 경로를 점검하여 꺾인 부분을 펴줍니다. 폼이 삼출물로 포화되었으면 드레싱 교환 시기를 앞당깁니다. 튜브 내 굳은 삼출물이 원인이면 튜브를 교체합니다.'
+    },
+    {
+      title: '배터리 부족 경고',
+      cause: '내장 배터리 잔량 저하',
+      solution: '즉시 AC 전원 어댑터를 연결합니다. 이동 중이라면 치료를 일시 중단하고 전원이 있는 곳으로 이동 후 재개합니다. 충전 중에도 치료는 정상 작동합니다.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 노출 혈관·신경·장기에 폼 직접 적용 금지',
+      desc: '노출된 혈관, 신경, 뼈, 장기 위에 폼 드레싱을 직접 접촉시키면 조직 손상, 출혈, 신경 손상이 발생할 수 있습니다. 반드시 비흡수성 보호 레이어를 먼저 적용한 뒤 폼을 올리세요.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 악성종양·괴사성 근막염 창상에 적용 금지',
+      desc: '악성종양 창상, 치료되지 않은 골수염, 괴사성 근막염 창상에는 NPWT를 적용하지 마세요. 음압이 종양 세포 확산 및 감염 악화를 촉진할 수 있습니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 출혈 경향 환자 — 음압 수준 조정',
+      desc: '항응고제 복용 중이거나 출혈 경향이 있는 환자에게는 낮은 음압(-75 ~ -100 mmHg)으로 시작하고 의사의 지시에 따라 조정합니다. 드레싱 교환 시 출혈 여부를 반드시 확인하세요.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 드레싱 교환 시 환자 통증 관리',
+      desc: '폼 드레싱 제거 시 통증이 심할 수 있습니다. 드레싱 교환 30분 전 처방된 진통제를 투여하거나, 폼 제거 전 생리식염수로 충분히 적셔 조직과의 유착을 최소화합니다.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 치료 효과 모니터링 기준',
+      desc: '치료 시작 48~72시간 후 창상 평가: 삼출물 감소, 악취 감소, 육아조직 형성 여부를 확인합니다. 3~5일 후에도 개선이 없거나 창상이 악화되면 즉시 의사에게 보고합니다.'
+    }
+  ],
+  checklist: [
+    '의사 처방 확인 (음압 설정값·치료 모드·교환 주기)',
+    '드레싱 키트 구성품 완비 확인 (폼·필름·흡입패드·캐니스터·튜브)',
+    '창상 세정 및 주변 피부 건조 확인',
+    '폼 드레싱 밀착 및 필름 완전 밀봉 확인',
+    '치료 시작 후 폼 수축(음압 유지) 확인',
+    '캐니스터 삼출물 양 확인 및 기록',
+    '알람 발생 여부 및 배터리/AC 전원 연결 상태 확인'
+  ]
+};
+
+// ── 나트록스 PRESET MANUAL ──
+const natroxManual = {
+  id: 20000107,
+  inputModel: '나트록스 상처치료기',
+  name: '나트록스 산소 상처치료기',
+  model: 'Natrox® O2 Wound Therapy Device',
+  category: '국소 산소 상처치료기 (Topical Wound Oxygen Therapy)',
+  department: '외과병동 · 상처전문간호 · 당뇨발 클리닉 · 재활의학과 · 외래',
+  overview: '나트록스(Natrox)는 고순도 산소(≥99%)를 창상 표면에 지속적으로 공급하는 휴대용 국소 산소 상처치료기입니다. 산소 결핍이 치유를 저해하는 만성 창상(당뇨발 궤양, 하지 정맥성 궤양, 욕창 등)에 적용하여 혈관신생 및 육아조직 형성을 촉진합니다. 소형 경량 설계로 보행 중에도 착용 가능합니다.',
+  icon: '🩹',
+  createdAt: new Date().toLocaleDateString('ko-KR'),
+  progress: 0,
+  externalVideoUrl: [
+    { title: '나트록스 공식 교육 영상 페이지', url: 'https://www.natroxwoundcare.com/application-videos/' }
+  ],
+  specs: [
+    { label: '장비 유형', value: '휴대용 국소 산소 상처치료기 (Topical Wound Oxygen Therapy)' },
+    { label: '산소 농도', value: '≥ 99% 고순도 산소 생성 (공기에서 분리)' },
+    { label: '산소 유량', value: '약 3 ml/hr (지속 공급)' },
+    { label: '치료 시간', value: '1일 최소 8시간 이상 착용 권고' },
+    { label: '배터리', value: '충전식 배터리, 완충 시 최대 24시간 작동' },
+    { label: '장치 크기', value: '소형 경량 (약 45g), 의복 또는 드레싱에 부착 가능' },
+    { label: '산소 전달 방식', value: '미세 튜브를 통해 밀폐 드레싱 내 창상 표면에 직접 공급' },
+    { label: '드레싱', value: '전용 밀폐 드레싱 키트 (1회용), 교환 주기 3~4일' },
+    { label: '적응증', value: '당뇨발 궤양, 하지 정맥성 궤양, 욕창(3~4기), 외상성 창상' },
+    { label: '소독', value: '본체 표면 알코올 솜 닦기. 드레싱·튜브는 전량 1회용.' }
+  ],
+  procedures: [
+    {
+      title: '창상 평가 및 드레싱 재료 준비',
+      desc: '의사·상처전문간호사의 처방 및 창상 평가 결과를 확인합니다. 창상 크기·깊이·삼출물·감염 여부를 기록합니다. 전용 나트록스 드레싱 키트(밀폐 드레싱, 산소 전달 튜브, 본체 연결 커넥터)를 준비합니다.',
+      note: '나트록스는 감염이 조절된 창상에 적용합니다. 활동성 감염 창상은 먼저 항생제 치료 후 적용하세요.',
+      warning: null
+    },
+    {
+      title: '창상 세정 및 주변 피부 준비',
+      desc: '창상을 생리식염수 또는 처방된 세정액으로 세정합니다. 창상 주변 정상 피부를 완전히 건조시킵니다. 필요 시 창상 주변의 굳은살(가피)을 의사 지시에 따라 제거(데브리드망)합니다.',
+      note: '피부가 충분히 건조되어야 드레싱 접착력이 유지됩니다. 로션·오일 제품이 남아 있으면 드레싱이 들뜹니다.',
+      warning: null
+    },
+    {
+      title: '산소 전달 튜브 위치 설정 및 드레싱 부착',
+      desc: '산소 전달 미세 튜브 끝을 창상 중앙부에 위치시킵니다. 전용 밀폐 드레싱 필름을 창상 전체와 주변 피부(창상 가장자리에서 3~4 cm)를 완전히 덮도록 부착합니다. 손가락으로 테두리 전체를 눌러 공기가 새지 않도록 완전 밀봉합니다.',
+      note: '튜브가 드레싱 외부로 나오는 출구 부위도 추가 필름으로 밀봉하여 누출을 방지합니다.',
+      warning: null
+    },
+    {
+      title: '나트록스 본체 연결 및 전원 켜기',
+      desc: '산소 전달 튜브의 외부 끝을 나트록스 본체 산소 출구 포트에 연결합니다. 전원 버튼을 눌러 장치를 켭니다. 녹색 LED가 점등되고 장치가 작동하면 정상 상태입니다. 본체를 의복이나 드레싱 가장자리에 클립으로 고정합니다.',
+      note: '장치 작동 후 처음 몇 분간 드레싱 내부에 산소가 채워지면서 드레싱이 약간 부풀 수 있습니다. 정상 반응입니다.',
+      warning: null
+    },
+    {
+      title: '착용 상태 확인 및 일상 활동 안내',
+      desc: '장치 작동 중 드레싱 밀착 상태, 튜브 꺾임 여부, LED 상태를 확인합니다. 환자에게 장치를 착용한 채 보행 및 일상 활동이 가능함을 안내합니다. 취침 시에도 착용 상태를 유지합니다(처방에 따라 1일 8시간 이상).',
+      note: '본체가 물에 젖지 않도록 주의합니다. 샤워 시 방수 커버를 사용하거나 일시적으로 분리합니다.',
+      warning: null
+    },
+    {
+      title: '드레싱 교환 및 창상 평가',
+      desc: '드레싱 교환 주기는 일반적으로 3~4일이며 의사·간호사 지시에 따릅니다. 교환 시 장치 전원을 끄고 튜브를 분리합니다. 드레싱 제거 후 창상 상태(육아조직·삼출물·감염 징후·창상 크기 변화)를 평가하고 기록합니다. 새 드레싱 키트로 1~4단계를 반복합니다.',
+      note: '창상이 개선되고 있다면 삼출물 감소, 육아조직 증가, 창상 크기 축소가 나타납니다. 3~4주 후에도 반응이 없으면 의사에게 보고합니다.',
+      warning: null
+    }
+  ],
+  troubles: [
+    {
+      title: 'LED가 꺼지거나 경고등 점등',
+      cause: '배터리 방전, 튜브 연결 불량, 내부 오류',
+      solution: '배터리 잔량을 확인하고 충전합니다. 튜브와 본체 연결 포트를 재연결합니다. 충전 중에도 동일 문제 발생 시 장치를 교체하고 의료기기팀에 보고합니다.'
+    },
+    {
+      title: '드레싱 들뜸 또는 누출',
+      cause: '주변 피부 건조 불충분, 과도한 삼출물, 관절 부위의 반복 움직임',
+      solution: '드레싱 테두리를 추가 필름으로 보강합니다. 삼출물이 많으면 드레싱 교환 주기를 단축합니다. 관절 부위는 스트레치 필름 드레싱을 사용합니다.'
+    },
+    {
+      title: '창상이 3~4주 후에도 개선 없음',
+      cause: '기저 질환(혈류 장애, 감염, 영양 불량) 미조절, 드레싱 부적절 적용',
+      solution: '즉시 의사에게 보고합니다. 기저 질환 재평가 및 창상 전문가 협진을 의뢰합니다. 드레싱 적용 방법을 재점검합니다.'
+    },
+    {
+      title: '배터리 빠른 소모',
+      cause: '배터리 노화 또는 불완전 충전 반복',
+      solution: '완전 방전 후 완충을 1~2회 반복합니다. 배터리 성능이 현저히 저하된 경우 장치 교체를 의료기기팀에 요청합니다.'
+    }
+  ],
+  warnings: [
+    {
+      level: 'critical',
+      title: '[절대 금기] 활동성 감염 창상에 밀폐 드레싱 단독 적용 금지',
+      desc: '세균 감염이 조절되지 않은 창상에 밀폐 드레싱을 적용하면 혐기성 세균 증식 환경이 형성되어 감염이 악화될 수 있습니다. 반드시 감염 치료 후 또는 항균 드레싱 병용 지시 하에만 적용하세요.'
+    },
+    {
+      level: 'critical',
+      title: '[절대 금기] 산소 공급 중 화기·흡연 금지',
+      desc: '나트록스는 고순도 산소(≥99%)를 지속 공급합니다. 장치 사용 중 및 주변 환경에서 흡연, 불꽃, 전기 스파크를 절대 허용하지 마세요. 산소 농도가 높은 환경에서는 화재 위험이 크게 증가합니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 드레싱 및 튜브 — 전량 1회용',
+      desc: '드레싱 키트(밀폐 드레싱, 산소 전달 튜브, 커넥터)는 환자 1인에 1회만 사용합니다. 재사용 시 산소 전달 효율 저하 및 감염 위험이 있습니다.'
+    },
+    {
+      level: 'caution',
+      title: '[주의] 본체 방수 주의 — 침수 금지',
+      desc: '나트록스 본체는 완전 방수 제품이 아닙니다. 샤워·입욕 시 본체를 반드시 분리하거나 방수 커버를 사용하세요. 침수 시 장치 영구 손상이 발생합니다.'
+    },
+    {
+      level: 'info',
+      title: '[정보] 치료 효과 기대 기간',
+      desc: '나트록스 치료는 일반적으로 4~12주 적용하며, 창상 유형과 기저 질환에 따라 다릅니다. 처음 2~3주는 창상 상태가 일시적으로 더 나빠 보일 수 있으나(슬러프 용해) 이는 정상 과정입니다. 의사·상처전문간호사와 정기적으로 평가합니다.'
+    }
+  ],
+  checklist: [
+    '처방 확인 (적용 부위·착용 시간·교환 주기)',
+    '창상 세정 및 주변 피부 완전 건조 확인',
+    '드레싱 밀봉 완전 여부 확인 (테두리 들뜸 없음)',
+    '나트록스 본체 LED 정상 점등 확인',
+    '튜브 꺾임·눌림 없음 확인',
+    '착용 시간 1일 8시간 이상 준수 확인',
+    '드레싱 교환 시 창상 평가 및 기록'
+  ]
+};
+
+// 앱 시작 시 일곱 매뉴얼 자동 로드
+(function initManuals() {
+  savedManuals.push(di2000Manual);
+  savedManuals.push(di6000vManual);
+  savedManuals.push(medianaM40Manual);
+  savedManuals.push(airvo2Manual);
+  savedManuals.push(biocon700Manual);
+  savedManuals.push(curasysManual);
+  savedManuals.push(natroxManual);
+  updateSidebarNav();
+
+  // DI-2000 매뉴얼 기본 표시
+  renderManual(di2000Manual);
+  document.getElementById('loading-state').style.display = 'none';
+  document.getElementById('topbar-title').textContent = 'DI-2000 주입 펌프 매뉴얼';
+  document.getElementById('topbar-crumb').textContent = 'MedTrain › 매뉴얼 › DI-2000';
+
+  setTimeout(() => addFunctionKeyTab(di2000Manual), 100);
+})();
+
+function addFunctionKeyTab(manual) {
+  const nav = document.querySelector('.manual-nav');
+  const content = document.querySelector('.manual-content');
+  if (!nav || !content) return;
+
+  // 기능키 탭 버튼 추가
+  const tab = document.createElement('div');
+  tab.className = 'manual-tab';
+  tab.textContent = '🎛️ 기능키 가이드';
+  tab.onclick = function() { switchManualTab(this, 'mtab-funckeys'); };
+  nav.appendChild(tab);
+
+  // 기능키 컨텐츠 추가
+  const div = document.createElement('div');
+  div.id = 'mtab-funckeys';
+  div.style.display = 'none';
+  div.innerHTML = `
+    <div class="section-heading">🎛️ 기능키 상세 가이드</div>
+    ${(manual.functionKeys || []).map((fk, i) => `
+      <div style="background:var(--gray-100);border-radius:10px;padding:14px 16px;margin-bottom:10px;border-left:3px solid var(--blue);">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">${fk.title}</div>
+        <div style="font-size:12px;color:var(--gray-600);line-height:1.7;">${fk.desc}</div>
+      </div>
+    `).join('')}
+  `;
+  content.appendChild(div);
+}
+</script>
+</body>
+</html>
